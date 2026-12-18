@@ -33,7 +33,7 @@ Cursor and any other agent that loads skills.
 | OS | Power off | Sleep |
 |---|---|---|
 | Linux | `systemctl poweroff` | `systemctl suspend` |
-| macOS | `osascript -e 'tell app "System Events" to shut down'` | `pmset sleepnow` |
+| macOS | quits the open apps (they save first; agent hosts and stragglers get TERM, then KILL), then `osascript -e 'tell app "System Events" to shut down'` | `pmset sleepnow` |
 | Windows | `shutdown /s /t 0` | `rundll32.exe powrprof.dll,SetSuspendState 0,1,0` |
 | WSL | `shutdown.exe /s /t 0` | same `rundll32.exe` call |
 
